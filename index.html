@@ -75,7 +75,7 @@ article{margin:0;width:100%;padding:0}main{width:100%!important}
 article section p{font-size:11pt;line-height:1.8}article h1{font-size:21pt}article h2{break-after:avoid}
 figure,table,.math,.preview{break-inside:avoid}a{color:inherit}
 }
-/* GitHub reading edition. Masthead, a lead photograph and a compact contents column. */
+/* GitHub reading edition, with the same cards as the full library. */
 :root{--width:min(91%,1160px);--blue:#005a9e;--ink:#142739;--muted:#566777}
 body{border-top:4px solid var(--blue)}
 header{border-bottom:1px solid var(--line)}
@@ -107,34 +107,25 @@ header{border-bottom:1px solid var(--line)}
 .bar .search:focus-within{box-shadow:0 1px 0 var(--blue)}
 #count{font-size:14px;color:var(--muted)}
 .index:not(.filtered) #count{display:none}
-#cards{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:clamp(32px,4.2vw,68px);margin:30px 0 36px}
-.card{display:grid;color:inherit;grid-template-columns:minmax(0,1fr) clamp(100px,10.3vw,138px);align-items:center;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);min-width:0}
-.card:hover,.card:focus-visible{text-decoration:none}
-.card:hover h2,.card:focus-visible h2{color:var(--blue);text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1px}
-.card .preview{order:2;aspect-ratio:1.5;overflow:hidden;background:#f4f7fa}
+body:has(.index:not([hidden])){background:#f3f6f9}
+header{background:white}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:21px;margin:25px 0 36px}
+.card{display:flex;flex-direction:column;overflow:hidden;min-width:0;background:#fff;border:1px solid #d5e0e9;box-shadow:0 2px 5px #152c4510;border-radius:10px;color:inherit}
+.card:is(:hover,:focus-visible){text-decoration:none;border-color:#8bafcd;box-shadow:0 4px 15px #113f661a}
+.card:is(:hover,:focus-visible) h2{color:var(--blue)}
+.card .preview{aspect-ratio:2.18;width:100%;overflow:hidden;background:#edf3fa}
 .preview img{width:100%;height:100%;display:block;object-fit:cover}
 .card .preview.waiting,.hero .preview.waiting{color:transparent;background-color:#eff4f7;background-size:cover;overflow:hidden}
 #post-help{border-bottom:1px solid #d4e2ef;background:#f4f8fb;font-size:14px}
 #post-help div{width:var(--width);margin:auto;display:flex;align-items:center;gap:15px;justify-content:space-between;padding-block:10px}
 #post-help button{color:var(--blue);flex-shrink:0}
-.card h2{font-size:clamp(18px,1.66vw,21px);line-height:1.47;color:#142433}
-.card .sub{font-size:14px;color:var(--muted);margin-top:5px;line-height:1.65}
-.card .meta{font-size:13px;line-height:1.4;color:var(--blue);margin-bottom:6px}
-.meta span,.by span{margin-left:17px;color:var(--muted);padding-left:15px;border-left:1px solid #c8d2d9}
-.card .full,.card .read,.card .meta span{display:none}
-.index:not(.filtered) .card:first-child{display:block;grid-row:span 5;border-bottom:0;padding:0}
-.index:not(.filtered) .card:first-child .preview{aspect-ratio:1.72;max-height:365px}
-.index:not(.filtered) .card:first-child h2{font-size:clamp(25px,2.56vw,34px);line-height:1.4;letter-spacing:.01em}
-.index:not(.filtered) .card:first-child .meta{margin:21px 0 10px;font-size:14px}
-.index:not(.filtered) .card:first-child .meta span{display:inline}
-.index:not(.filtered) .card:first-child .sub{display:none}
-.index:not(.filtered) .card:first-child .full{display:block;font-size:16px;color:var(--muted);line-height:1.85;margin-top:12px}
-.index:not(.filtered) .card:first-child .read{display:inline-flex;gap:11px;align-items:center;color:var(--blue);margin-top:22px;font-size:15px;font-weight:600}
-.index:not(.filtered) .card:nth-child(2){padding-top:0}
-.index:not(.filtered) .card:last-child{border-bottom:0;padding-bottom:0}
-.filtered #cards{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:0;margin-top:12px;align-items:stretch}
-.filtered .card .meta span{display:inline}
-.filtered.few #cards{grid-template-columns:minmax(0,1fr);max-width:730px}
+.card .desc{padding:15px 17px;display:flex;flex:1;flex-direction:column}
+.card h2{font:700 19px/1.48 var(--sans);color:#12283e;text-wrap:balance}
+.card .sub{text-wrap:pretty;font-size:15px;color:#475d70;margin:7px 0 16px;line-height:1.65}
+.card .meta{font:600 13px/1.4 var(--sans);color:var(--blue);margin-bottom:6px}
+.card .meta span,.by span{margin-left:10px;color:var(--muted);padding-left:10px;border-left:1px solid #c8d2d9;font-weight:400}
+.card .read{display:flex;align-items:center;justify-content:flex-end;color:var(--blue);gap:5px;border-top:1px solid var(--line);padding-top:10px;margin-top:auto;font-size:14px;font-weight:550}
+.card .read small{margin-right:auto;font-size:13px;color:var(--muted);font-weight:400}
 .foot{padding-block:20px 32px}
 .foot nav{gap:24px;flex-wrap:wrap}
 .foot em{font-style:normal;color:var(--blue);margin-right:16px;font-weight:600}
@@ -164,19 +155,12 @@ article .hero{margin:26px 0 0}
 #guide .task p{margin:4px 0 14px}
 #guide .notice{font-size:.9rem;color:var(--muted);margin:8px 0 22px}
 @media(max-width:1030px){
-#cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:29px}
-.card{grid-template-columns:minmax(0,1fr) 95px;gap:14px}
-.card .preview{aspect-ratio:1.34}
-.card .sub{font-size:13px;line-height:1.5}
-.index:not(.filtered) .card:first-child .preview{aspect-ratio:1.29}
+#cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
 .mast, .mast nav{gap:25px}
 }
 @media(max-width:870px){
 .mast nav{gap:18px}.mast{gap:20px}.mast .brand{font-size:26px}
 .brand span{margin-top:2px;font-size:13px;margin-left:-3px;padding-left:10px}
-.card h2{font-size:17px}.card{gap:12px;grid-template-columns:minmax(0,1fr) 85px}
-.card .sub{display:none}.card .meta{font-size:12.5px}
-.index:not(.filtered) .card:first-child .preview{aspect-ratio:1.48}
 .bar{gap:14px}.bar .search{width:175px}.topics{gap:19px}.topics button{font-size:14px}
 .foot{gap:10px;flex-direction:column}.foot nav{gap:16px}
 }
@@ -194,17 +178,9 @@ body{border-top-width:3px}
 .bar .search:focus-within{box-shadow:none;border-bottom-color:var(--blue)}
 .bar .topics{grid-row:2;grid-column:1/-1;gap:20px}
 .bar #count{display:none}
-#cards,.filtered #cards{display:block;margin:17px 0 20px}
-.index:not(.filtered) .card:first-child{padding-bottom:22px;border-bottom:1px solid var(--line)}
-.index:not(.filtered) .card:first-child .preview{aspect-ratio:1.8}
-.index:not(.filtered) .card:first-child h2{font-size:clamp(21px,5.83vw,27px)}
-.index:not(.filtered) .card:first-child .meta{font-size:13px;margin:15px 0 8px}
-.index:not(.filtered) .card:first-child .full{font-size:15px;margin-top:7px;line-height:1.7}
-.index:not(.filtered) .card:first-child .read{display:none}
-.card,.index:not(.filtered) .card:nth-child(2){padding-block:17px}
-.card:last-child{border-bottom:0}
-.card h2{font-size:18px}.card{grid-template-columns:minmax(0,1fr) 29%;gap:14px}
-.card .preview{aspect-ratio:1.35}.card .meta{font-size:13px}
+#cards{grid-template-columns:minmax(0,1fr);margin:17px 0 20px}
+.card .preview{max-height:210px}
+.card h2{font-size:18px}
 .foot{font-size:13px;margin-top:14px;padding:16px 0 26px}.foot em{margin-right:5px}
 .hero .preview{aspect-ratio:1.68}
 #guide summary{display:grid;grid-template-columns:1fr auto;gap:5px 16px;padding:13px 0}
@@ -212,7 +188,7 @@ body{border-top-width:3px}
 #guide summary:after{grid-column:2;grid-row:1}
 }
 @media(max-width:455px){.bar .topics{justify-content:space-between;gap:9px}.topics button{font-size:clamp(12px,3.45vw,14px)}.mast .brand{font-size:25px}}
-@media(max-width:364px){.upload .icon,.brand span{display:none}.bar .topics{gap:7px}.card h2{font-size:16.5px}.card .meta span{display:none!important}.bar .topics button{font-size:12px}.foot em{display:block;width:100%}}
+@media(max-width:364px){.upload .icon,.brand span{display:none}.bar .topics{gap:7px}.card .desc{padding:14px}.bar .topics button{font-size:12px}.foot em{display:block;width:100%}}
 @media print{#post-help{display:none}.card{break-inside:avoid}.index .bar{display:none}.mast nav,.post{display:none}.hero .preview{max-height:240px}#guide details>div{display:block!important}}
 .preview.waiting[data-plate="fft-grid"]{background-image:url("data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAACwBQCdASoiABMAPyGCt1WtKCUjKqgBoCQJZwDKABZs+R2PzkoKhQWDnMaNwTnv+TmWQLPHFAAA+wWFPZT6wPhvRvt7+XFxyo2gjfh4CcjFwAX86ZkHu8irA3Rdr2eLyjdJMcN1PyorpmrNz7brnNT+W1ZpHmxZ23CeZmV1en1M3Qgml2gADW7BTZVjORh3m9SiM16UlmP7C4ua6SgJgmNVAAA=");background-position:42% 44%}
 .preview.waiting[data-plate="free-body"]{background-image:url("data:image/webp;base64,UklGRhICAABXRUJQVlA4IAYCAABwDQCdASpIAC8APyGAs1StKCQjLNgKqaAkCWQAwnhbTxaSomUyc8ZUGdhqZMsN5nIH2McXk4BOoGwov1wVOdPJzmH+vnPGE/0zo99Wx7zj/VGHK/M8hWP/IVmSVWwTBZn5xYWKt/kWqmoRUhEFQmnQkdnH0AD+53Isth92QGIiAfdXzhQJ2qBKCIi6hbBW/jLvKxUzDVzeSUmRSOp/yR6qkiUAwvcZX8rpNdbgHYkpWEkGVj2Hnrq+ZAwozsIzmddUrYzOLY6hqYzKKubVXyoc/xdjxWB/9EV2bWyoF//Q9xQLqdx70i/jUymfsXoaxQNY6VtjaLLVsfugeUAqCtxV5VJ55NvXuvVhVaLy2TUg01jGheCCqbT5n2Mk01SPfKlZ4ShF1e8+Ez+figlSIHtWOJyWNPl2//Dc/OUwhiSLtNtH3cV1NefUONxLJVZiwff6kxGWvbiZgEXUvEjpwEu7Dxdu/+psmL6q8pzRjgqHXXduYXCegNVyCZzzofFYFJNGNwIn3w0CU9WGBQvWM/016h7flCo2l+nMd9Lhj2EIjchkakVLM1zxatCfzkVUOXueVCnyYCiGSBmv0CsXbtt9I6eLEPlWM9r3KWGUMpvCgiHy23glzQcKgeaAxc6vdPCn075EMM6DYVFcKagtjH9Hz4n3yg3B44KUMfmKdGIawh2Dnd+OAA==");background-position:52% 30%}
@@ -232,92 +208,92 @@ body{border-top-width:3px}
 <div class="bar"><div class="topics" role="group" aria-label="按方向筛选"><button type="button" data-filter="" aria-pressed="true">全部笔记</button><button type="button" data-filter="船体振动" aria-pressed="false">船体振动</button><button type="button" data-filter="信号处理" aria-pressed="false">信号处理</button><button type="button" data-filter="有限元分析" aria-pressed="false">有限元分析</button><button type="button" data-filter="试验测试" aria-pressed="false">试验测试</button></div><span id="count" aria-live="polite"></span><label class="search"><svg class="icon" width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><circle cx="10" cy="10" r="6.8"/><path d="m15.2 15.2 5.2 5.2"/></svg><input id="query" type="search" placeholder="搜索笔记" aria-label="搜索笔记" autocomplete="off"><kbd aria-hidden="true">/</kbd></label></div>
 <div id="cards"><a class="card" href="#free-body" data-note="模态分析 船体振动 刚体模态" data-group="船体振动">
 <div class="preview waiting" data-plate="free-body" aria-hidden="true">船体振动</div>
-<div><div class="meta">船体振动<span>科研笔记</span></div>
-<h2>自由船体模态里的六个近零频率</h2><p class="sub">六个刚体模态之外又冒出一个低频振型，该从哪儿查？</p>
-<p class="full">在自由边界下，船体有三个平移和三个转动模态。计算结果里又多出一个低频振型，该从哪里查起？</p><span class="read">阅读全文 <svg class="icon" width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></div></a><a class="card" href="#fft-grid" data-note="信号处理 FFT 频率分辨率" data-group="信号处理">
+<div class="desc"><div class="meta">科研笔记<span>船体振动</span></div>
+<h2>自由船体模态里的六个近零频率</h2><p class="sub">根据低频振型检查船体模型的连接和约束。</p>
+<span class="read"><small>2026.12.27</small>阅读全文 <svg class="icon" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></div></a><a class="card" href="#fft-grid" data-note="信号处理 FFT 频率分辨率" data-group="信号处理">
 <div class="preview waiting" data-plate="fft-grid" aria-hidden="true">信号处理</div>
-<div><div class="meta">信号处理<span>教程</span></div>
-<h2>从一段 4 秒的振动信号读懂频谱</h2><p class="sub">用 8192 个采样点算出 0.25 Hz 的频率间隔。</p>
-</div></a><a class="card" href="#shaft-order" data-note="船体振动 信号处理 阶次" data-group="船体振动">
+<div class="desc"><div class="meta">教程<span>信号处理</span></div>
+<h2>从一段 4 秒的振动信号读懂频谱</h2><p class="sub">采样率 2048 Hz，采样 8192 点，频率间隔为 0.25 Hz。</p>
+<span class="read"><small>2026.12.27</small>阅读全文 <svg class="icon" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></div></a><a class="card" href="#shaft-order" data-note="船体振动 信号处理 阶次" data-group="船体振动">
 <div class="preview waiting" data-plate="shaft-order" aria-hidden="true">船体振动</div>
-<div><div class="meta">船体振动<span>教程</span></div>
-<h2>从转速换算轴频与叶频</h2><p class="sub">五叶桨每分钟转 720 圈，谱峰会落在哪里？</p>
-</div></a><a class="card" href="#mesh-study" data-note="有限元 网格收敛 模态分析" data-group="有限元分析">
+<div class="desc"><div class="meta">教程<span>船体振动</span></div>
+<h2>从转速换算轴频与叶频</h2><p class="sub">五叶桨每分钟转 720 圈，轴频 12 Hz，叶频 60 Hz。</p>
+<span class="read"><small>2026.12.27</small>阅读全文 <svg class="icon" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></div></a><a class="card" href="#mesh-study" data-note="有限元 网格收敛 模态分析" data-group="有限元分析">
 <div class="preview waiting" data-plate="mesh-study" aria-hidden="true">有限元分析</div>
-<div><div class="meta">有限元分析<span>工程算例</span></div>
+<div class="desc"><div class="meta">工程算例<span>有限元分析</span></div>
 <h2>怎样记录一次网格收敛检查</h2><p class="sub">从 80 mm 到 20 mm，附三组计算记录。</p>
-</div></a><a class="card" href="#sensor-log" data-note="试验记录 加速度 测点" data-group="试验测试">
+<span class="read"><small>含 CSV 表格</small>阅读全文 <svg class="icon" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></div></a><a class="card" href="#sensor-log" data-note="试验记录 加速度 测点" data-group="试验测试">
 <div class="preview waiting" data-plate="sensor-log" aria-hidden="true">试验测试</div>
-<div><div class="meta">试验测试<span>实用模板</span></div>
+<div class="desc"><div class="meta">实用模板<span>试验测试</span></div>
 <h2>加速度测点记录表与灵敏度换算</h2><p class="sub">把通道、测点和标定值填进同一张表。</p>
-</div></a><a class="card" href="#angular-frequency" data-note="模态分析 单位换算" data-group="船体振动">
+<span class="read"><small>含 CSV 表格</small>阅读全文 <svg class="icon" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></div></a><a class="card" href="#angular-frequency" data-note="模态分析 单位换算" data-group="船体振动">
 <div class="preview waiting" data-plate="angular-frequency" aria-hidden="true">船体振动</div>
-<div><div class="meta">船体振动<span>实操笔记</span></div>
-<h2>Hz 和 rad/s 之间差了一个 2π</h2><p class="sub">用弹簧振子的算例核对角频率和周期。</p>
-</div></a></div><div id="noresult" hidden><p>没有匹配的笔记</p><button id="reset" type="button">清除筛选</button></div></section>
+<div class="desc"><div class="meta">实操笔记<span>船体振动</span></div>
+<h2>模态分析中的 Hz 与 rad/s 换算</h2><p class="sub">角频率为 10 rad/s 时，固有频率约为 1.592 Hz。</p>
+<span class="read"><small>2026.12.27</small>阅读全文 <svg class="icon" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></div></a></div><div id="noresult" hidden><p>没有匹配的笔记</p><button id="reset" type="button">清除筛选</button></div></section>
 <article id="guide" tabindex="-1"><div class="tools"><a href="#library"><svg class="icon" width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12H4m6-6-6 6 6 6"/></svg>返回知识库</a><button type="button" data-print><svg class="icon" width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 13h12v8H6zM17 11h1"/></svg>打印</button></div><h1>数智薪火使用指南</h1>
-<p>在这里可以搜索六篇笔记、下载表格和指南。上传文件、写笔记和查看新稿请前往<a href="https://szxinhuo.pages.dev/">完整版 <svg class="icon" width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>。如果上传页打不开，也可以在飞书里搜索「数智薪火」，私聊发送文件，由维护人选编。</p>
+<p>阅读版收录六篇技术笔记和配套表格。上传资料、写笔记、查新稿，请打开<a href="https://szxinhuo.pages.dev/">完整版 <svg class="icon" width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>。上传页打不开时，在飞书里搜索「数智薪火」，私聊发送文件，由维护人选编。</p>
 <p><a class="download" href="./guide.pdf" download="数智薪火-使用指南.pdf">下载使用指南 PDF</a></p>
-<p class="notice">资料页对外公开，请勿上传个人隐私、内部数据或无权分享的内容。</p><details open>
-<summary>上传文件<span>组会讲完了，怎么把 PPT 给大家？</span></summary>
-<div class="task"><ol><li>点右上角<b>上传资料</b>，在<b>本地文件</b>选 PPT、PDF、Word 或模型文件。手机上用<b>点击选择</b>从文件夹上传。每批最多 5 份，每份不超过 50 MB。</li><li>点文件卡片，核对标题。把“汇报终版”改成“加筋板前三阶模态对比”，类型选<b>组会汇报</b>，方向选<b>有限元分析</b>。标签输完按回车。</li><li>想让大家拿到文件，就勾选<b>允许所有访客下载原件</b>。不勾时，读者看到标题和介绍，维护人可查看原件。</li><li>署名填本人完整姓名，点<b>提交资料</b>。姓名匹配名单后直接发布，页面显示缩写。填缩写、其他署名或留空，稿件会进入待审。</li></ol>
-<blockquote>对比三种网格下的前三阶频率，附网格尺寸、边界条件和振型图。</blockquote>
-<strong>一次交了好几份，怎样分别填写？</strong><p>点文件名切换。类型和方向相同时，点<b>本批沿用当前分类</b>。没有合适的方向可点<b>自填方向</b>，填写后点<b>添加常用</b>。下载权限需要逐份确认。</p>
-<div class="shortcuts"><a class="action" href="https://szxinhuo.pages.dev/#upload">上传资料</a><a href="https://szxinhuo.pages.dev/#guide/files">在线演示</a></div></div>
+<p class="notice">网站公开展示标题、简介和笔记正文。请勿上传个人隐私、内部数据或无权分享的资料。</p><details open>
+<summary>上传文件<span>上传组会 PPT 和其他文件</span></summary>
+<div class="task"><ol><li>电脑上把文件拖进知识库页面。手机上按<b>上传资料</b>→<b>本地文件</b>→<b>点击选择</b>添加文件。</li><li>点文件名，填标题和简介。比如把“汇报终版.pptx”改成“加筋板前三阶模态对比”，类型选<b>组会汇报</b>，方向选<b>有限元分析</b>。输完标签按回车。</li><li>要让同学下载 PPT，勾选<b>允许所有访客下载原件</b>。不勾选时，访客能看介绍，维护人能查看原件。</li><li>在<b>署名</b>填本人全名，点<b>提交资料</b>。姓名与名单一致时直接发布，网页显示姓名缩写。用缩写、其他署名或留空的稿件由维护人审核。</li></ol>
+<blockquote>对比 80、40、20 mm 三种网格下的前三阶固有频率，附边界条件和振型图。</blockquote>
+<strong>同一场组会的几份文件要逐个填吗？</strong><p>点<b>本批沿用当前分类</b>可以共用类型和方向。点文件名切换，分别填写标题、描述，确认每份文件的下载权限。</p>
+<div class="shortcuts"><a class="action" href="https://szxinhuo.pages.dev/#upload">上传资料</a><a href="https://szxinhuo.pages.dev/#guide/files">查看操作说明</a></div></div>
 </details><details >
-<summary>查看投稿进度<span>提交以后，在哪里看？</span></summary>
-<div class="task"><ol><li>提交完成后点<b>查看投稿</b>，也可以从网页顶部进入<b>我的投稿</b>。</li><li>看到<b>已发布</b>，点标题打开资料，复制链接发给同学。看到<b>待审核</b>，等维护人处理即可。想换文件时可撤回待审稿，改好后重新提交。</li><li>浏览器保留最近 40 条回执。换了设备、用了无痕窗口或清除了浏览记录里的站点数据，列表可能为空。回到知识库，清除筛选，用标题搜索已发布的文章。</li></ol>
-<blockquote>已发布的文章需要改动时，把文章链接和要修改的地方一起发给维护人。</blockquote>
-<strong>提交时网络断了，是否需要重新发？</strong><p>打开<b>我的投稿</b>点刷新。有<b>已发布</b>或<b>待审核</b>记录就不用重发。仍显示<b>待上传</b>时，回到原来的投稿框重试。</p>
-<div class="shortcuts"><a class="action" href="https://szxinhuo.pages.dev/#submissions">我的投稿</a><a href="https://szxinhuo.pages.dev/#guide/receipt">在线演示</a></div></div>
+<summary>投稿进度与撤回<span>查看投稿进度，撤回待审稿件</span></summary>
+<div class="task"><ol><li>提交后点<b>查看投稿</b>。关掉页面也没关系，网站顶部有<b>我的投稿</b>。</li><li><b>已发布</b>的资料可以点标题打开。复制浏览器地址栏里的网址，就能把文章发给同学。</li><li><b>待审核</b>的稿件可以撤回。传错文件时，撤回这份稿件，换好文件重新提交。</li></ol>
+<blockquote>已发布的资料需要修改时，把文章链接和要改的地方发给维护人。</blockquote>
+<strong>换了电脑，投稿记录怎么没了？</strong><p>最近 40 条回执保存在投稿时的浏览器里。换设备、退出无痕窗口或清除网站数据后，回执可能找不到。已经发布的文章仍能在知识库按标题搜到。</p>
+<div class="shortcuts"><a class="action" href="https://szxinhuo.pages.dev/#submissions">我的投稿</a><a href="https://szxinhuo.pages.dev/#guide/receipt">查看操作说明</a></div></div>
 </details><details >
-<summary>写笔记<span>把一张截图写成笔记</span></summary>
-<div class="task"><ol><li>点<b>上传资料</b>，选<b>写笔记</b>。填一个便于搜索的标题，例如“网格加密后，一阶频率为什么变了？”</li><li>在正文写下遇到的问题、试过的做法和结果。把光标移到想放图的位置，按 Ctrl + V 粘贴截图。手机上点<b>插图</b>选照片。</li><li>点<b>预览</b>看排版，电脑上可用<b>分屏</b>对照。点<b>放大</b>进入全屏，按 Esc 返回。内容描述可点<b>从正文摘取</b>。</li><li>填上署名，点<b>发布笔记</b>。还没写完就按 Ctrl + S 下载草稿。带图的草稿会下载成 ZIP，解压时保留 images 文件夹。</li></ol>
-<blockquote>工况　同一加筋板，自由边界。<br>做法　把网格从 80 mm 加密到 40 mm。<br>结果　一阶频率从 13.20 Hz 变为 12.65 Hz。</blockquote>
-<strong>为什么编辑区变成一串图片编号？</strong><p>编号表示图片在正文的位置。可以改方括号里的图注，圆括号里的编号请保留。点<b>预览</b>就能看到图片。</p>
-<div class="shortcuts"><a class="action" href="https://szxinhuo.pages.dev/#upload/note">写笔记</a><a href="https://szxinhuo.pages.dev/#guide/note">在线演示</a></div></div>
+<summary>写笔记与插图<span>写笔记、粘贴截图</span></summary>
+<div class="task"><ol><li>点<b>上传资料</b>里的<b>写笔记</b>。填标题，在正文里写下工况、做法和结果。</li><li>把光标放在要插图的位置，按 Ctrl + V 粘贴截图。手机上点<b>插图</b>选照片。</li><li>点<b>分屏</b>可以边写边看排版。点<b>放大</b>进入全屏，按 Esc 退出。点<b>预览</b>检查图片和排版。</li><li>在内容描述旁点<b>从正文摘取</b>，也可以自己写一句简介。填好署名，点<b>发布笔记</b>。按 Ctrl + S 可以把草稿下载到电脑。</li></ol>
+<blockquote>自由边界下，我把加筋板的网格从 80 mm 加密到 40 mm。一阶固有频率从 13.20 Hz 降到 12.65 Hz，振型没有明显变化。</blockquote>
+<strong>粘贴截图后，正文里为什么出现一串编号？</strong><p>这是 Markdown 图片标记。方括号里的图注可以改，圆括号里的地址请保留。点<b>预览</b>看图片。下载带图草稿得到的是 ZIP 文件，解压后请保留 images 文件夹。</p>
+<div class="shortcuts"><a class="action" href="https://szxinhuo.pages.dev/#upload/note">写笔记</a><a href="https://szxinhuo.pages.dev/#guide/note">查看操作说明</a></div></div>
 </details><details >
-<summary>设置封面<span>怎么给笔记换一张封面？</span></summary>
-<div class="task"><ol><li>在标题下方找到<b>笔记封面</b>。点<b>选择图片</b>，或把图片拖到封面框，图片就会出现在左边的预览里。</li><li>想用正文里的截图，可在插图下方点<b>设为封面</b>，也可以在<b>正文选图</b>里点对应小图。同一张图片不占两份额度。</li><li>拖动滑块调整取景，留出图中最重要的部分。点<b>移除封面</b>可以取消，正文插图仍然保留。</li><li>含封面每篇最多 12 张图，处理后合计不超过 12 MB。单独选的封面不会插进正文。</li></ol>
-<blockquote>频谱图可以把峰值放在画面中间，图注和完整坐标留在正文。</blockquote>
-<strong>手机照片选不上怎么办？</strong><p>可用 JPG、PNG、WebP 或 BMP，原图每张不超过 24 MB。遇到 HEIC，截屏后选截图即可。</p>
-<div class="shortcuts"><a class="action" href="https://szxinhuo.pages.dev/#upload/note">打开笔记编辑器</a><a href="https://szxinhuo.pages.dev/#guide/cover">在线演示</a></div></div>
+<summary>笔记封面<span>选一张图做笔记封面</span></summary>
+<div class="task"><ol><li>用正文里的图，点图片下方的<b>设为封面</b>，或在<b>正文选图</b>里点小图。</li><li>用另一张图，在标题下的<b>笔记封面</b>点<b>选择图片</b>。也可以把图片拖进封面框。</li><li>看着预览拖动取景滑块。点<b>移除封面</b>可以取消封面，正文插图会保留。</li></ol>
+<blockquote>频谱图做封面时，把要比较的两个峰都放进预览框。完整坐标轴和图注放在正文里。</blockquote>
+<strong>上传照片时提示格式或大小不符合要求？</strong><p>支持 JPG、PNG、WebP 和 BMP，原图每张不超过 24 MB。手机拍的 HEIC 照片可以截屏上传。含封面每篇最多 12 张图，处理后合计不超过 12 MB。正文图片用作封面按一张计。</p>
+<div class="shortcuts"><a class="action" href="https://szxinhuo.pages.dev/#upload/note">打开笔记编辑器</a><a href="https://szxinhuo.pages.dev/#guide/cover">查看操作说明</a></div></div>
 </details><details >
-<summary>分享飞书文档<span>文档已经写在飞书，怎么收录？</span></summary>
-<div class="task"><ol><li>在飞书打开那篇文档，点<b>分享</b>。按读者范围设置阅读权限，点<b>复制链接</b>。</li><li>在<b>上传资料</b>选<b>飞书链接</b>，粘贴网址。填标题、署名和一句介绍，点<b>提交资料</b>。</li><li>想新写一篇，选<b>写飞书云文档</b>，点<b>打开飞书云文档</b>。写好后把链接粘回投稿框。</li></ol>
-<blockquote>可在飞书持续修改正文。标题或简介需要同步更新时，请维护人编辑网站上的卡片。</blockquote>
-<strong>别人能看到卡片，点进去却没有权限？</strong><p>网站沿用飞书的阅读权限。请作者确认分享范围。组织内文档需要读者登录对应的飞书账号。</p>
-<div class="shortcuts"><a class="action" href="https://szxinhuo.pages.dev/#upload/doc">粘贴飞书链接</a><a href="https://szxinhuo.pages.dev/#guide/cloud">在线演示</a></div></div>
+<summary>飞书云文档<span>分享飞书云文档</span></summary>
+<div class="task"><ol><li>在飞书打开文档，点<b>分享</b>，确认哪些人能看，点<b>复制链接</b>。</li><li>回到网站，点<b>上传资料</b>里的<b>飞书链接</b>。粘贴链接，填标题、简介和署名，点<b>提交资料</b>。</li><li>还没写文档时，选<b>写飞书云文档</b>，点<b>打开飞书云文档</b>。写好后把分享链接粘回投稿框。</li></ol>
+<blockquote>以后在飞书修改正文，读者打开的就是新版。网站卡片的标题和简介需要单独修改，可联系维护人。</blockquote>
+<strong>看得到卡片，为什么打不开飞书文档？</strong><p>网站上的卡片是公开的，文档仍按飞书的分享设置开放。组织内文档需要登录对应的飞书账号。仍无权限时，请作者检查分享范围。</p>
+<div class="shortcuts"><a class="action" href="https://szxinhuo.pages.dev/#upload/doc">粘贴飞书链接</a><a href="https://szxinhuo.pages.dev/#guide/cloud">查看操作说明</a></div></div>
 </details><details >
-<summary>从 ima 导入<span>把 ima 里的一篇笔记发过来</span></summary>
-<div class="task"><ol><li>分享链接。在 ima 打开一篇笔记，点分享并复制链接。进入<b>从 ima 导入</b>，选<b>分享链接</b>，粘贴后核对标题。</li><li>分享一段文字。选<b>粘贴笔记</b>，放入选好的段落，点<b>在笔记编辑器中打开</b>。可以继续补图和设置封面。</li><li>分享导出文件。选<b>选择文件</b>，找到已导出的文件。核对下载权限，填署名，提交资料。</li></ol>
-<blockquote>希望同学在网页里直接读，选<b>粘贴笔记</b>。希望大家看到 ima 里的后续修改，选<b>分享链接</b>。</blockquote>
-<strong>粘贴后提示链接无效？</strong><p>检查是否复制了单篇笔记的分享链接。遇到应用内地址，可以改用<b>粘贴笔记</b>或导出文件。</p>
-<div class="shortcuts"><a class="action" href="https://szxinhuo.pages.dev/#upload/ima">从 ima 导入</a><a href="https://szxinhuo.pages.dev/#guide/ima">在线演示</a></div></div>
+<summary>ima 笔记<span>分享或导入 ima 笔记</span></summary>
+<div class="task"><ol><li><b>分享链接</b>适合经常修改的笔记。复制 ima 里单篇笔记的分享链接，粘贴到网站，核对标题后提交。</li><li><b>粘贴笔记</b>适合节选。粘贴要分享的段落，点<b>在笔记编辑器中打开</b>，可以继续补图、改标题。</li><li><b>选择文件</b>适合已导出的资料。选中本地文件，核对原件下载权限，填署名后提交。</li></ol>
+<blockquote>想让同学在网站读实验记录，选<b>粘贴笔记</b>。想让同学跟着原文看后续更新，选<b>分享链接</b>。</blockquote>
+<strong>为什么链接被提示无效？</strong><p>请从单篇笔记的分享菜单复制链接。应用内部地址无法打开时，可以把文字粘贴到笔记编辑器，或导出成文件上传。</p>
+<div class="shortcuts"><a class="action" href="https://szxinhuo.pages.dev/#upload/ima">从 ima 导入</a><a href="https://szxinhuo.pages.dev/#guide/ima">查看操作说明</a></div></div>
 </details><details >
-<summary>查找与下载<span>想找一份资料，从哪里搜？</span></summary>
-<div class="task"><ol><li>在知识库顶部输入“网格收敛”。打开《怎样记录一次网格收敛检查》，点<b>下载 CSV 表格</b>，可以拿到一份记录表。</li><li>找特定文件时，用文件格式或研究方向筛选。结果太少时点<b>清除筛选</b>，换一个短词。点星号收藏，收藏跟随当前浏览器。</li><li>文件卡片上有<b>下载</b>就能取原件。站内笔记可下载 Markdown 或图文包。飞书和 ima 卡片直接打开原文。</li></ol>
-<blockquote>搜“叶频”能找到轴频换算。搜“灵敏度”能找到加速度测点记录表。</blockquote>
-<strong>为什么有些文件没有下载按钮？</strong><p>作者没有开放原件下载时，网站展示资料介绍。需要文件可以联系作者。</p>
-<div class="shortcuts"><a class="action" href="https://szxinhuo.pages.dev/#library">打开知识库</a><a href="https://szxinhuo.pages.dev/#guide/find">在线演示</a><a href="#mesh-study">打开网格收敛记录表</a></div></div>
+<summary>搜索与下载<span>找资料、收藏和下载</span></summary>
+<div class="task"><ol><li>在知识库顶部输入标题里的词、标签或作者缩写。可按文件格式、研究方向缩小范围。搜不到时点<b>清除筛选</b>。</li><li>点卡片右上角的星号收藏。下次用同一个浏览器，在<b>我的收藏</b>里打开。</li><li>文件卡片上的<b>下载</b>可以取原件。站内笔记可以下载 Markdown 或图文包。飞书和 ima 的卡片链接到原文。</li></ol>
+<blockquote>搜“网格收敛”，打开《怎样记录一次网格收敛检查》，点<b>下载 CSV 表格</b>就能拿到记录表。</blockquote>
+<strong>为什么有的资料没有下载按钮？</strong><p>作者没有开放原件下载时，卡片会显示标题和简介。需要文件可以联系作者。</p>
+<div class="shortcuts"><a class="action" href="https://szxinhuo.pages.dev/#library">打开知识库</a><a href="https://szxinhuo.pages.dev/#guide/find">查看操作说明</a><a href="#mesh-study">打开网格收敛记录表</a></div></div>
 </details><details >
-<summary>用 AI 问答<span>读到不明白的地方，怎么提问？</span></summary>
-<div class="task"><ol><li>在侧栏点<b>总结本页</b>查看要点。也可以直接提问，例如“这段信号记录了 4 秒，频率间隔是多少？”</li><li>从回答下方打开相关资料，查看公式和原文。找其他资料时，回到知识库，在顶部把<b>搜索</b>切换成<b>AI 问答</b>。</li><li>模型的可用状态显示在侧栏里。投稿时可自行勾选是否允许 DeepSeek 或 DLUT 引用文字。未勾选的模型不会收到该篇正文。</li></ol>
-<blockquote>频谱示例里，记录时长为 4 秒，频率间隔是 1 ÷ 4 = 0.25 Hz。</blockquote>
-<strong>问答能读我上传的 PDF 吗？</strong><p>目前可引用获准的公开文字。原件、插图和外部云文档正文不会发送给模型。想让同学能搜到，可以把结论写进内容描述。</p>
-<div class="shortcuts"><a class="action" href="https://szxinhuo.pages.dev/#read/fft-grid">打开频谱示例</a><a href="https://szxinhuo.pages.dev/#guide/ask">在线演示</a></div></div>
+<summary>AI 问答<span>阅读时使用 AI 问答</span></summary>
+<div class="task"><ol><li>在侧栏点<b>总结本页</b>，或把读到的问题写进输入框。比如“信号记录了 4 秒，没补零，相邻两个频率点差多少？”</li><li>回答下方有相关资料时，点标题回到原文核对公式。想跨文章找资料，在知识库顶部把<b>搜索</b>切换为<b>AI 问答</b>。</li><li>侧栏会显示各模型的可用状态。投稿时，作者可以分别决定是否允许 DeepSeek 和 DLUT 引用文字。</li></ol>
+<blockquote>没有补零时，频率间隔等于记录时长的倒数。记录 4 秒，间隔为 1 ÷ 4 = 0.25 Hz。</blockquote>
+<strong>能直接问上传的 PDF 里写了什么吗？</strong><p>问答能引用作者允许使用的公开文字。附件、插图和外部云文档正文不会发给模型。投稿时把主要结论写进简介，方便别人查找。</p>
+<div class="shortcuts"><a class="action" href="https://szxinhuo.pages.dev/#read/fft-grid">打开频谱示例</a><a href="https://szxinhuo.pages.dev/#guide/ask">查看操作说明</a></div></div>
 </details><details >
-<summary>找同学与提问<span>找会做这件事的同学</span></summary>
-<div class="task"><ol><li>在<b>人员介绍</b>搜索“模态分析”或软件名称，点姓名缩写看名片。点<b>补充我的名片</b>可提交自己的研究方向和技能。</li><li>在<b>悬赏榜</b>点<b>发布问题</b>。写清软件、工况、遇到的现象和已经试过的方法。填署名，选择积分，点<b>发布问题</b>。</li><li>名单内全名匹配后问题直接公开，其他署名和回答需审核。用提问时的浏览器点<b>采纳回答</b>。如需群通知，可在提问时申请，由维护人确认发送。</li></ol>
-<blockquote>自由船体模型出现 7 个近零频率。我查过整体约束，下一步该怎么定位没连上的部件？</blockquote>
-<strong>不设积分也能提问吗？</strong><p>可以，积分选 0。问题越具体，同学就越容易复现。</p>
-<div class="shortcuts"><a class="action" href="https://szxinhuo.pages.dev/#help">打开悬赏榜</a><a href="https://szxinhuo.pages.dev/#guide/help">在线演示</a></div></div>
+<summary>找同学与提问<span>查同学的研究方向，发布求助</span></summary>
+<div class="task"><ol><li>在<b>人员介绍</b>里搜“模态分析”或软件名，点姓名缩写查看名片。点<b>补充我的名片</b>可填写自己的方向和技能。</li><li>到<b>悬赏榜</b>点<b>发布问题</b>。写清软件、工况、现象和试过的方法。填署名，选积分，点<b>发布问题</b>。积分可以填 0。</li><li>全名与名单一致时，问题直接发布。其他署名的问题和所有回答由维护人审核。采纳答案时，用提问的浏览器点<b>采纳回答</b>。</li></ol>
+<blockquote>自由船体模型算出了 7 个接近零的频率。我检查过整体约束，怎么从振型里找出没连上的部件？</blockquote>
+<strong>能把问题发到飞书群里吗？</strong><p>发布问题时可以申请群通知，维护人核对内容后发送。</p>
+<div class="shortcuts"><a class="action" href="https://szxinhuo.pages.dev/#help">打开悬赏榜</a><a href="https://szxinhuo.pages.dev/#guide/help">查看操作说明</a></div></div>
 </details><details >
-<summary>维护人审核<span>收到待审稿，怎样处理？</span></summary>
-<div class="task"><ol><li>从网页顶部的<b>审核入口</b>登录。在<b>待审资料</b>找到稿件，点<b>查看并审核</b>。核对署名、正文、封面和下载权限。有问题时请联系作者，退回会删除这份来稿和原件。</li><li>确认内容后，勾选<b>已核实署名和内容，可以公开</b>，点<b>发布到网站</b>。回到知识库，用标题搜索，打开卡片核对。</li><li>已经直发的内容在<b>已发布</b>里，可编辑或撤下。问题和回复在<b>求助与回答</b>处理。用完点<b>退出</b>。</li></ol>
-<blockquote>找不到刚发的文章，可以同时查看<b>待审资料</b>和<b>已发布</b>。</blockquote>
-<strong>哪里调整分类和人员信息？</strong><p>在<b>研究方向</b>添加、改名或合并分类。在<b>人员名片</b>核实和修改技能。</p>
-<div class="shortcuts"><a class="action" href="https://szxinhuo.pages.dev/#review">审核入口</a><a href="https://szxinhuo.pages.dev/#guide/review">在线演示</a></div></div>
+<summary>维护人审核<span>审核来稿、修改已发布资料</span></summary>
+<div class="task"><ol><li>在<b>待审资料</b>找到稿件，点<b>查看并审核</b>。核对署名、正文、封面和原件下载权限。</li><li>确认无误，勾选<b>已核实署名和内容，可以公开</b>，点<b>发布到网站</b>。用标题在知识库搜索，打开卡片检查结果。</li><li>修改或撤下已发布的文章，到<b>已发布</b>里操作。问题和回复在<b>求助与回答</b>处理。用完点<b>退出</b>。</li></ol>
+<blockquote>退回稿件会删除来稿和原件。需要作者补充内容时，请联系作者，确认对方还留有原稿。</blockquote>
+<strong>研究方向和名片在哪里改？</strong><p>在<b>研究方向</b>里添加、改名或合并分类。在<b>人员名片</b>里核对和修改技能。</p>
+<div class="shortcuts"><a class="action" href="https://szxinhuo.pages.dev/#review">审核入口</a><a href="https://szxinhuo.pages.dev/#guide/review">查看操作说明</a></div></div>
 </details><a href="#library">返回知识库</a></article>
 <article id="free-body" tabindex="-1"><div class="tools"><a href="#library"><svg class="icon" width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12H4m6-6-6 6 6 6"/></svg>返回知识库</a><button type="button" data-print><svg class="icon" width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 13h12v8H6zM17 11h1"/></svg>打印</button></div><div class="by">船体振动<span>科研笔记</span></div>
  <h1>自由船体模态里的六个近零频率</h1><p class="intro">从平移和转动辨认刚体模态，遇到多出来的低频振型时，沿连接位置寻找线索。</p><div class="hero"><div class="preview waiting" data-plate="free-body" aria-hidden="true">船体振动</div></div><small class="photoCredit">封面　<a href="https://commons.wikimedia.org/wiki/File:A_starboard_bow_view_of_the_battleship_USS_MISSOURI_(BB_63)_in_dry_dock_for_reactivation-modernization_work_prior_to_recommissioning_-_DPLA_-_53f1cc01b1837f141712221503751d54.jpeg" target="_blank" rel="noreferrer">PH2 Randy Hayes, U.S. Navy</a> · <a href="https://commons.wikimedia.org/wiki/Template:PD-USGov-Military" target="_blank" rel="noreferrer">公有领域</a></small>
@@ -339,9 +315,9 @@ body{border-top-width:3px}
  <h1>加速度测点记录表与灵敏度换算</h1><p class="intro">从一行传感器记录开始，把电压、灵敏度、正方向和采样设置写进同一份表格。</p><div class="hero"><div class="preview waiting" data-plate="sensor-log" aria-hidden="true">试验测试</div></div><small class="photoCredit">封面　<a href="https://commons.wikimedia.org/wiki/File:Test_Bench_at_the_Fraunhofer_LBF_for_active_vibration_control.jpg" target="_blank" rel="noreferrer">Thomas Ernsting</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a></small>
  <section><h2>电压和灵敏度要用同一套单位</h2><p>以下采用便于心算的标称数值。通道输出的去偏置峰值电压为 250 mV，灵敏度为 100 mV/g，且测量链路的附加增益为 1，得到 2.5 g 的峰值加速度。</p><div class="math">250 mV / (100 mV/g) = 2.5 g ≈ 24.52 m/s²</div></section><section><h2>保留可以追溯的记录</h2><p>在测点草图中画出结构坐标轴，标出每个传感器的正向。导出的 CSV 表预留了通道、测点、方向、编号、灵敏度、采样率和电压单位。示例行应替换为当次标定值。</p></section><section><h2>检查重复换算</h2><p>若采集软件已将数据导出为 g 或 m/s²，跳过电压换算。题中的 2.5 g 是峰值，将它与有效值或峰峰值对照时，需要标注幅值定义和信号形态。</p></section>
  <div class="last"><a class="action" download="sensor-log.csv" href="data:text/csv;charset=utf-8,%EF%BB%BF%22%E9%80%9A%E9%81%93%22%2C%22%E6%B5%8B%E7%82%B9%22%2C%22%E6%AD%A3%E6%96%B9%E5%90%91%22%2C%22%E4%BC%A0%E6%84%9F%E5%99%A8%E7%BC%96%E5%8F%B7%22%2C%22%E7%81%B5%E6%95%8F%E5%BA%A6%20(mV%2Fg)%22%2C%22%E9%87%87%E6%A0%B7%E7%8E%87%20(Hz)%22%2C%22%E7%94%B5%E5%8E%8B%E5%8D%95%E4%BD%8D%22%2C%22%E5%A4%87%E6%B3%A8%22%0D%0A%22CH01%22%2C%22%E7%94%B2%E6%9D%BF%E4%B8%AD%E5%BF%83%22%2C%22%E7%AB%96%E7%9B%B4%E5%90%91%E4%B8%8A%22%2C%22%E7%A4%BA%E4%BE%8B%20A%22%2C%22100%22%2C%222048%22%2C%22mV%22%2C%22%E7%A4%BA%E4%BE%8B%E8%A1%8C%EF%BC%8C%E5%BD%95%E5%85%A5%E5%89%8D%E5%88%A0%E9%99%A4%22%0D%0A%22CH02%22%2C%22%E8%89%89%E9%83%A8%E6%A8%AA%E6%A2%81%22%2C%22%E6%8C%87%E5%90%91%E5%8F%B3%E8%88%B7%22%2C%22%E7%A4%BA%E4%BE%8B%20B%22%2C%2298.6%22%2C%222048%22%2C%22mV%22%2C%22%E7%A4%BA%E4%BE%8B%E8%A1%8C%EF%BC%8C%E5%BD%95%E5%85%A5%E5%89%8D%E5%88%A0%E9%99%A4%22">下载 CSV 表格</a><a href="https://www.ni.com/en/shop/data-acquisition/sensor-fundamentals/measuring-vibration-with-accelerometers.html" rel="noreferrer" target="_blank">NI · 加速度传感器与振动测量 <svg class="icon" width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
- <nav class="turn"><a href="#library">返回目录</a><a href="#angular-frequency"><small>下一篇</small>Hz 和 rad/s 之间差了一个 2π <svg class="icon" width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></nav></article><article id="angular-frequency" tabindex="-1"><div class="tools"><a href="#library"><svg class="icon" width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12H4m6-6-6 6 6 6"/></svg>返回知识库</a><button type="button" data-print><svg class="icon" width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 13h12v8H6zM17 11h1"/></svg>打印</button></div><div class="by">船体振动<span>实操笔记</span></div>
- <h1>Hz 和 rad/s 之间差了一个 2π</h1><p class="intro">用单自由度算例核对特征值、角频率、频率和周期，避免把角频率直接标成 Hz。</p><div class="hero"><div class="preview waiting" data-plate="angular-frequency" aria-hidden="true">船体振动</div></div><small class="photoCredit">封面　<a href="https://commons.wikimedia.org/wiki/File:Fan_(2977425).jpg" target="_blank" rel="noreferrer">Les Chatfield</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a></small>
- <section><h2>最小的算例</h2><p>设线性无阻尼弹簧振子的质量为 2 kg，刚度为 200 N/m。由运动方程可得自由振动的角频率平方为刚度与质量之比。</p><div class="math">ω² = k / m = 100 s⁻²     ·     ω = 10 rad/s</div></section><section><h2>一个周期转过 2π 弧度</h2><p>角频率除以 2π 得到每秒的周期数，即约 1.592 Hz。对应的周期约为 0.628 s。如果求解器输出本身已经是 Hz，这一步换算就会引入错误。</p><div class="math">f = ω / (2π)     ·     T = 1 / f = 2π / ω</div></section><section><h2>将表头保留下来</h2><p>导出结果时，连同变量名和单位一起保存。带阻尼系统可能输出复特征值，需按照求解器的定义处理，不能直接沿用这个实数算例。</p></section>
+ <nav class="turn"><a href="#library">返回目录</a><a href="#angular-frequency"><small>下一篇</small>模态分析中的 Hz 与 rad/s 换算 <svg class="icon" width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></nav></article><article id="angular-frequency" tabindex="-1"><div class="tools"><a href="#library"><svg class="icon" width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12H4m6-6-6 6 6 6"/></svg>返回知识库</a><button type="button" data-print><svg class="icon" width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 13h12v8H6zM17 11h1"/></svg>打印</button></div><div class="by">船体振动<span>实操笔记</span></div>
+ <h1>模态分析中的 Hz 与 rad/s 换算</h1><p class="intro">以单自由度弹簧振子为例，角频率 10 rad/s 对应的固有频率为 1.592 Hz，周期约 0.628 s。</p><div class="hero"><div class="preview waiting" data-plate="angular-frequency" aria-hidden="true">船体振动</div></div><small class="photoCredit">封面　<a href="https://commons.wikimedia.org/wiki/File:Fan_(2977425).jpg" target="_blank" rel="noreferrer">Les Chatfield</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a></small>
+ <section><h2>单自由度系统的固有角频率</h2><p>设线性无阻尼弹簧振子的质量为 2 kg，刚度为 200 N/m。由运动方程可得自由振动的角频率平方为刚度与质量之比。</p><div class="math">ω² = k / m = 100 s⁻²     ·     ω = 10 rad/s</div></section><section><h2>换算频率和周期</h2><p>角频率除以 2π 得到每秒的周期数，即约 1.592 Hz。对应的周期约为 0.628 s。如果求解器输出本身已经是 Hz，这一步换算就会引入错误。</p><div class="math">f = ω / (2π)     ·     T = 1 / f = 2π / ω</div></section><section><h2>核对求解器输出的单位</h2><p>导出结果时，连同变量名和单位一起保存。带阻尼系统可能输出复特征值，需按照求解器的定义处理，不能直接沿用这个实数算例。</p></section>
  
  <nav class="turn"><a href="#library">返回目录</a><a href="#free-body"><small>下一篇</small>自由船体模态里的六个近零频率 <svg class="icon" width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></nav></article></main>
 <footer class="foot"><span><em>GitHub 阅读版</em>新稿发布在<a href="https://szxinhuo.pages.dev/">完整版 <svg class="icon" width="14" height="14" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></span><nav><a href="https://szxinhuo.pages.dev/#submissions">我的投稿</a><a href="./guide.pdf" download="数智薪火-使用指南.pdf">使用指南 PDF</a><a href="https://szxinhuo.pages.dev/#review">审核入口</a></nav></footer>
